@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay dành cho nhân viên mới</title>
+<meta name="description" content="Sổ tay chia sẻ kinh nghiệm onboard dành cho nhân viên mới: chuẩn bị, ngày đầu tiên, thủ tục sau khi nhận vị trí làm việc và checklist.">
+<style>
+  :root {
+    --navy: #0b2a5b;
+    --navy-2: #163d7a;
+    --blue: #2f6fd6;
+    --blue-light: #eaf2fd;
+    --blue-line: #cfe0f7;
+    --ink: #1c2737;
+    --muted: #5b6878;
+    --bg: #f5f8fc;
+    --card: #ffffff;
+    --tip: #e9f7f1;  --tip-line: #2e9b6e;
+    --warn: #fff6e5; --warn-line: #d99a1e;
+    --prep: #eef1fb; --prep-line: #4a5fc1;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.65;
+  }
+  a { color: var(--blue); }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--navy); color: #fff;
+    box-shadow: 0 2px 10px rgba(11,42,91,.18);
+  }
+  .topbar-inner {
+    max-width: 1040px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand { font-weight: 700; letter-spacing: .2px; white-space: nowrap; }
+  .nav { display: flex; gap: 4px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    color: #dbe7fb; text-decoration: none; font-size: 14px;
+    padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+  }
+  .nav a:hover, .nav a.active { background: rgba(255,255,255,.14); color: #fff; }
+  .btn {
+    border: 0; cursor: pointer; font: inherit; font-size: 14px;
+    padding: 7px 14px; border-radius: 8px;
+  }
+  .btn-light { background: #fff; color: var(--navy); font-weight: 600; white-space: nowrap; }
+  .btn-light:hover { background: var(--blue-light); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 1040px; margin: 0 auto; padding: 0 16px 48px; }
+
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff; border-radius: 0 0 var(--radius) var(--radius);
+    padding: 40px 32px 32px; margin: 0 -16px 28px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.25; }
+  .hero p { margin: 0; color: #d4e2f8; max-width: 680px; }
+  .toc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 24px; }
+  .toc a {
+    display: block; text-decoration: none; color: #fff;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .toc a:hover { background: rgba(255,255,255,.18); }
+  .toc .n { display: block; font-size: 12px; color: #9cc3ff; text-transform: uppercase; letter-spacing: .6px; }
+  .toc .t { font-weight: 600; font-size: 15px; }
+
+  section.stage {
+    background: var(--card); border-radius: var(--radius);
+    border: 1px solid #e3eaf4; padding: 28px 28px 12px; margin-bottom: 24px;
+  }
+  .stage-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .stage-num {
+    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--navy); color: #fff; font-weight: 700; font-size: 18px;
+    display: grid; place-items: center;
+  }
+  .stage-head h2 { margin: 0; font-size: 24px; color: var(--navy); line-height: 1.3; }
+  .stage-intro { color: var(--muted); margin: 4px 0 18px; }
+
+  h3 {
+    font-size: 18px; color: var(--navy); margin: 26px 0 8px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--blue-light);
+  }
+  h3 .idx { color: var(--blue); margin-right: 6px; }
+  ul, ol { padding-left: 22px; margin: 8px 0 14px; }
+  li { margin: 4px 0; }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { margin: 12px 0 16px; border-radius: 10px; overflow: hidden; border: 1px solid var(--blue-line); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 10px 14px; font-weight: 600; }
+  td { padding: 11px 14px; border-top: 1px solid var(--blue-line); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f7faff; }
+  td.stt { width: 52px; text-align: center; font-weight: 700; color: var(--navy); }
+  td strong { color: var(--navy); }
+
+  /* ---------- Callouts ---------- */
+  .note { border-left: 4px solid; border-radius: 8px; padding: 12px 16px; margin: 12px 0 16px; }
+  .note .label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+  .note p { margin: 0; }
+  .note ul { margin: 4px 0 0; }
+  .note.tip  { background: var(--tip);  border-color: var(--tip-line); }
+  .note.tip .label  { color: #1f7a54; }
+  .note.warn { background: var(--warn); border-color: var(--warn-line); }
+  .note.warn .label { color: #9a6a0c; }
+  .note.prep { background: var(--prep); border-color: var(--prep-line); }
+  .note.prep .label { color: #34459a; }
+
+  .contact {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--blue-light); border: 1px solid var(--blue-line);
+    border-radius: 8px; padding: 6px 12px; margin: 4px 0 10px; font-size: 15px;
+  }
+  .contact code { font-family: Consolas, "Courier New", monospace; color: var(--navy); font-weight: 600; word-break: break-all; }
+
+  /* ---------- Email template ---------- */
+  .email { border: 1px solid var(--blue-line); border-radius: 10px; margin: 10px 0 18px; overflow: hidden; }
+  .email-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: var(--blue-light); padding: 8px 14px; font-size: 14px; color: var(--navy);
+  }
+  .email-head b { font-weight: 600; }
+  .btn-copy { background: var(--navy); color: #fff; font-size: 13px; padding: 5px 12px; }
+  .btn-copy:hover { background: var(--navy-2); }
+  .btn-copy.done { background: var(--tip-line); }
+  .email-body { padding: 14px 18px; white-space: pre-line; font-size: 15px; }
+  .ph { background: #fff3c4; border-radius: 4px; padding: 0 3px; color: #6b4e00; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 6px 0 6px 42px; margin: 2px 0; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 6px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--blue-light); color: var(--navy); font-weight: 700; font-size: 14px;
+    display: grid; place-items: center; border: 1px solid var(--blue-line);
+  }
+
+  /* ---------- Checklist ---------- */
+  .progress-box { background: var(--blue-light); border-radius: 10px; padding: 14px 16px; margin: 8px 0 18px; }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; }
+  .progress-top b { color: var(--navy); }
+  .bar { height: 10px; background: #fff; border-radius: 999px; overflow: hidden; margin-top: 8px; border: 1px solid var(--blue-line); }
+  .bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--navy)); transition: width .3s; }
+  .btn-reset { background: transparent; color: var(--blue); padding: 2px 6px; font-size: 13px; text-decoration: underline; }
+
+  .cl-group { margin-bottom: 14px; }
+  .cl-group h4 { margin: 0 0 6px; font-size: 15px; color: var(--navy); text-transform: uppercase; letter-spacing: .4px; }
+  .cl-item {
+    display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+    padding: 9px 12px; border-radius: 8px; border: 1px solid #e3eaf4; margin-bottom: 6px; background: #fff;
+  }
+  .cl-item:hover { border-color: var(--blue-line); background: #fafcff; }
+  .cl-item input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--navy); flex: none; cursor: pointer; }
+  .cl-item.checked span { color: var(--muted); text-decoration: line-through; }
+  .all-done { display: none; margin-top: 10px; font-weight: 600; color: #1f7a54; }
+  .all-done.show { display: block; }
+
+  /* ---------- Back to top ---------- */
+  .to-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 20;
+    width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--navy); color: #fff; font-size: 20px; line-height: 1;
+    box-shadow: 0 4px 14px rgba(11,42,91,.3);
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+  }
+  .to-top.show { opacity: 1; visibility: visible; transform: none; }
+  .to-top:hover { background: var(--navy-2); }
+
+  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 8px 16px 32px; }
+
+  /* ---------- Responsive: tablet ---------- */
+  @media (max-width: 960px) {
+    .toc { grid-template-columns: 1fr 1fr; }
+  }
+  /* ---------- Responsive: phone ---------- */
+  @media screen and (max-width: 760px) {
+    .hero { padding: 28px 20px 22px; }
+    .hero h1 { font-size: 24px; }
+    section.stage { padding: 20px 16px 8px; }
+    .stage-head h2 { font-size: 20px; }
+    .brand { display: none; }
+
+    .table-wrap { border: 0; overflow: visible; }
+    table, thead, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tr { border: 1px solid var(--blue-line); border-radius: 10px; margin-bottom: 10px; overflow: hidden; background: #fff; }
+    tbody tr:nth-child(even) td { background: transparent; }
+    td { border-top: 1px solid #edf2f9; padding: 8px 12px; }
+    td:first-child { border-top: 0; }
+    td[data-label]::before {
+      content: attr(data-label); display: block; font-size: 12px; font-weight: 600;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .4px;
+    }
+    td.stt { width: 100%; text-align: left; background: var(--blue-light) !important; }
+    .to-top { right: 14px; bottom: 14px; width: 42px; height: 42px; }
+  }
+  @media (max-width: 420px) {
+    .toc { grid-template-columns: 1fr; }
+    .btn-light { padding: 7px 10px; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    @page { margin: 14mm 12mm; }
+    body { background: #fff; font-size: 11.5pt; }
+    .topbar, .btn-copy, .btn-reset, .to-top, .no-print { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .hero { margin: 0 0 14px; border-radius: 8px; padding: 18px 20px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toc { display: none; }
+    section.stage { border: 0; padding: 0; margin: 0 0 14px; }
+    #phan-2, #phan-3, #phan-4, #checklist { break-before: page; }
+    h2, h3, h4, .stage-head { break-after: avoid; page-break-after: avoid; }
+    .table-wrap, tr, .note, .email, .cl-group, .steps li { break-inside: avoid; page-break-inside: avoid; }
+    th, .stage-num, .note, .ph, .email-head, .bar > span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <div class="brand">Sổ tay nhân viên mới</div>
+    <nav class="nav" aria-label="Điều hướng nhanh">
+      <a href="#phan-1">1. Chuẩn bị</a>
+      <a href="#phan-2">2. Ngày đầu tiên</a>
+      <a href="#phan-3">3. Nhận vị trí làm việc</a>
+      <a href="#phan-4">4. Bắt đầu làm việc</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+    <button type="button" class="btn btn-light" id="btn-print" title="In hoặc lưu thành PDF">In / Lưu PDF</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Sổ tay dành cho nhân viên mới 👋</h1>
+    <p>Đây là những kinh nghiệm được một đồng nghiệp đã onboard chia sẻ lại, để những ngày đầu của bạn nhẹ nhàng và suôn sẻ hơn.</p>
+    <div class="toc">
+      <a href="#phan-1"><span class="n">Giai đoạn 1</span><span class="t">Chuẩn bị trước ngày nhận việc</span></a>
+      <a href="#phan-2"><span class="n">Giai đoạn 2</span><span class="t">Ngày đầu tiên</span></a>
+      <a href="#phan-3"><span class="n">Giai đoạn 3</span><span class="t">Sau khi nhận vị trí làm việc</span></a>
+      <a href="#phan-4"><span class="n">Giai đoạn 4</span><span class="t">Bắt đầu làm việc</span></a>
+    </div>
+  </div>
+
+  <!-- ===================== GIAI ĐOẠN 1 ===================== -->
+  <section class="stage" id="phan-1">
+    <div class="stage-head"><div class="stage-num">1</div><h2>Chuẩn bị trước ngày nhận việc</h2></div>
+    <p class="stage-intro">Vài thứ nhỏ cần chuẩn bị để ngày đầu tiên của bạn không bị bỡ ngỡ.</p>
+
+    <h3><span class="idx">1.1</span>Trang phục</h3>
+    <p>Bạn chỉ cần chuẩn bị trang phục công sở lịch sự.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:140px">Đối tượng</th><th>Gợi ý trang phục</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Đối tượng"><strong>Nam</strong></td><td data-label="Gợi ý trang phục">Sơ mi trắng hoặc màu sáng, quần âu tối màu</td></tr>
+          <tr><td data-label="Đối tượng"><strong>Nữ</strong></td><td data-label="Gợi ý trang phục">Sơ mi sáng màu, kết hợp quần âu hoặc chân váy tối màu</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Màu sắc gợi ý: trắng, kem, xanh nhạt, xám và các gam trung tính.</p>
+
+    <h3><span class="idx">1.2</span>Phương tiện đi làm</h3>
+    <p>Nếu đi xe máy/phương tiện cá nhân, ngày đầu tiên bạn nhớ báo với bảo vệ rằng mình là nhân viên mới đến nhận việc để được hướng dẫn chỗ gửi xe nhé.</p>
+
+    <h3><span class="idx">1.3</span>Laptop cá nhân</h3>
+    <div class="note prep">
+      <span class="label">Cần chuẩn bị</span>
+      <p>Bạn nên mang theo laptop cá nhân trong những ngày đầu đi làm, trong thời gian chờ ngân hàng hoàn tất thủ tục trình ký mua và xuất kho máy tính làm việc.</p>
+    </div>
+  </section>
+
+  <!-- ===================== GIAI ĐOẠN 2 ===================== -->
+  <section class="stage" id="phan-2">
+    <div class="stage-head"><div class="stage-num">2</div><h2>Ngày đầu tiên</h2></div>
+    <p class="stage-intro">Các đầu việc trong ngày đầu tiên, bạn thực hiện theo bảng dưới đây.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:52px">STT</th><th>Việc cần làm</th><th>Cần chuẩn bị</th><th>Kết quả</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="stt">1</td>
+            <td data-label="Việc cần làm"><strong>Mở tài khoản nhận lương và lấy mã CIF</strong></td>
+            <td data-label="Cần chuẩn bị">Quyết định nhận việc</td>
+            <td data-label="Kết quả">Có tài khoản và mã CIF</td>
+          </tr>
+          <tr>
+            <td class="stt">2</td>
+            <td data-label="Việc cần làm"><strong>Đăng ký Face ID</strong></td>
+            <td data-label="Cần chuẩn bị">Mã CIF và quyết định nhận việc</td>
+            <td data-label="Kết quả">Hoàn tất đăng ký để chấm công</td>
+          </tr>
+          <tr>
+            <td class="stt">3</td>
+            <td data-label="Việc cần làm"><strong>Nhận bàn ghế, tủ cá nhân và thiết bị làm việc</strong></td>
+            <td data-label="Cần chuẩn bị">Thông tin theo yêu cầu bàn giao</td>
+            <td data-label="Kết quả">Nhận ghế, tủ cá nhân, ổ điện và các vật dụng được bàn giao</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note warn">
+      <span class="label">Nhớ nhé</span>
+      <ul>
+        <li>Khi mở tài khoản, nhớ nhờ giao dịch viên <strong>in mã CIF</strong>, vì bạn sẽ cần dùng cho các thủ tục tiếp theo.</li>
+        <li>Địa điểm và đầu mối cụ thể thực hiện theo hướng dẫn được cung cấp trong ngày nhận việc.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== GIAI ĐOẠN 3 ===================== -->
+  <section class="stage" id="phan-3">
+    <div class="stage-head"><div class="stage-num">3</div><h2>Sau khi nhận vị trí làm việc</h2></div>
+    <p class="stage-intro">Khi đã ổn định chỗ ngồi, bạn lần lượt hoàn thiện các thủ tục dưới đây.</p>
+
+    <h3><span class="idx">3.1</span>Cài đặt ứng dụng nhân sự nội bộ</h3>
+    <p>Sau khi ổn định chỗ ngồi, bạn cài đặt ứng dụng nhân sự nội bộ về điện thoại theo hướng dẫn của đơn vị. Ứng dụng giúp bạn tiếp cận thông tin và các dịch vụ nội bộ dành cho nhân viên.</p>
+
+    <h3><span class="idx">3.2</span>Gửi thông tin mã số thuế và đăng ký người phụ thuộc</h3>
+    <div class="contact">Gửi email tới: <code>[Đầu mối phụ trách]</code></div>
+    <ul>
+      <li>Nội dung: gửi thông tin đăng ký mã số thuế cá nhân và người phụ thuộc (nếu có).</li>
+      <li>Nếu chưa rõ biểu mẫu hoặc giấy tờ cần đính kèm, bạn hỏi đầu mối tiếp nhận để được hướng dẫn.</li>
+    </ul>
+
+    <h3><span class="idx">3.3</span>Đăng ký khung giờ làm việc</h3>
+    <div class="contact">Gửi email tới: <code>[Đầu mối phụ trách]</code></div>
+    <div class="email">
+      <div class="email-head"><span><b>Mẫu email</b> · Đăng ký khung giờ làm việc</span><button type="button" class="btn btn-copy" data-copy="tpl-giolam">Sao chép</button></div>
+      <div class="email-body" id="tpl-giolam">Kính gửi anh/chị,
+
+Em xin phép đăng ký khung giờ làm việc với thông tin như sau:
+- Tên CBNV: <span class="ph">[Tên của bạn]</span>
+- Số CIF: <span class="ph">[Số CIF của bạn]</span>
+- MNV: <span class="ph">[Mã nhân viên của bạn]</span>
+- Khung giờ: <span class="ph">[Khung giờ bạn chọn]</span>
+
+Cảm ơn anh/chị ạ.</div>
+    </div>
+
+    <h3><span class="idx">3.4</span>Yêu cầu cấp Microsoft 365 và hộp thư công việc</h3>
+    <div class="contact">Gửi email tới: <code>[Bộ phận CNTT phụ trách]</code></div>
+    <ul>
+      <li>Gói đề nghị: Microsoft 365, gồm bộ ứng dụng Office và hộp thư công việc.</li>
+    </ul>
+    <div class="email">
+      <div class="email-head"><span><b>Mẫu email</b> · Đề nghị cấp Microsoft 365</span><button type="button" class="btn btn-copy" data-copy="tpl-m365">Sao chép</button></div>
+      <div class="email-body" id="tpl-m365">Kính gửi bộ phận CNTT,
+
+Mình là <span class="ph">[Tên của bạn]</span>. Mình xin đề nghị bộ phận CNTT hỗ trợ cấp gói Microsoft 365 (gồm bộ ứng dụng Office và hộp thư) để phục vụ công việc, với thông tin sau:
+- Tên CBNV: <span class="ph">[Tên của bạn]</span>
+- Số CIF: <span class="ph">[Số CIF của bạn]</span>
+- Chức danh: <span class="ph">[Chức danh của bạn]</span>
+- Đơn vị làm việc: <span class="ph">[Đơn vị làm việc của bạn]</span>
+- Email: <span class="ph">[Email công việc của bạn]</span>
+
+Nếu quy trình yêu cầu biểu mẫu hoặc phê duyệt, nhờ anh/chị gửi giúp mình biểu mẫu cần điền và hướng dẫn các bước tiếp theo để mình hoàn thiện.
+
+Mình xin cảm ơn.</div>
+    </div>
+    <div class="note tip">
+      <span class="label">Mẹo nhỏ</span>
+      <p>Nhớ điền đúng tên đơn vị làm việc theo quyết định nhận việc của bạn nhé.</p>
+    </div>
+
+    <h3><span class="idx">3.5</span>Hoàn thiện yêu cầu cấp laptop</h3>
+    <ol class="steps">
+      <li>Kiểm tra quyết định nhận việc để lấy đúng thông tin chức danh.</li>
+      <li>Điền đề nghị cấp máy tính theo thông tin trong quyết định nhận việc.</li>
+      <li>Hỏi lại đầu mối phụ trách về loại máy tính cần cấp.</li>
+      <li>Hoàn thiện và chuyển lại cho đầu mối phụ trách.</li>
+    </ol>
+    <div class="note warn">
+      <span class="label">Nhớ nhé</span>
+      <p>Đừng tự chọn cấu hình/loại máy khi chưa được đầu mối phụ trách thống nhất.</p>
+    </div>
+  </section>
+
+  <!-- ===================== GIAI ĐOẠN 4 ===================== -->
+  <section class="stage" id="phan-4">
+    <div class="stage-head"><div class="stage-num">4</div><h2>Bắt đầu làm việc</h2></div>
+    <p class="stage-intro">Vài điều thực tế giúp bạn làm quen nhanh với nhịp làm việc hằng ngày.</p>
+
+    <h3><span class="idx">4.1</span>Chấm công bằng Face ID</h3>
+    <ul>
+      <li>Sử dụng Face ID để check-in và check-out.</li>
+      <li>Nhớ check-in đầu ngày và check-out cuối ngày nhé.</li>
+      <li>Các trường hợp công tác hoặc phát sinh khác thực hiện giải trình theo quy trình của đơn vị.</li>
+    </ul>
+
+    <h3><span class="idx">4.2</span>Khu vực làm việc và tiện ích</h3>
+    <ul>
+      <li>Dành thời gian làm quen khu vực làm việc và các tiện ích như căn tin.</li>
+      <li>Khám phá các tiện ích trên ứng dụng nhân sự nội bộ trong những ngày đầu.</li>
+    </ul>
+
+    <h3><span class="idx">4.3</span>Lưu ý thực tế cho nhân viên mới</h3>
+    <div class="note tip">
+      <span class="label">Mẹo nhỏ</span>
+      <ul>
+        <li>Giữ bản in mã CIF bên mình, vì bạn sẽ dùng lại ở nhiều thủ tục.</li>
+        <li>Luôn đối chiếu quyết định nhận việc khi điền chức danh vào các đề nghị, email.</li>
+        <li>Điền đầy đủ Tên CBNV, Số CIF, MNV trong các email đăng ký để việc xử lý nhanh hơn.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== CHECKLIST ===================== -->
+  <section class="stage" id="checklist">
+    <div class="stage-head"><div class="stage-num">✓</div><h2>Checklist các bước chính</h2></div>
+    <p class="stage-intro">Đánh dấu từng bước khi bạn hoàn thành. Trạng thái chỉ giữ trong lần xem hiện tại.</p>
+
+    <div class="progress-box">
+      <div class="progress-top">
+        <span>Đã hoàn thành <b id="done-count">0</b>/<b id="total-count">0</b> bước</span>
+        <button type="button" class="btn btn-reset no-print" id="reset">Bỏ chọn tất cả</button>
+      </div>
+      <div class="bar"><span id="bar-fill"></span></div>
+      <div class="all-done" id="all-done">Tuyệt vời! Bạn đã hoàn thành tất cả các bước chính 🎉</div>
+    </div>
+
+    <div class="cl-group">
+      <h4>Chuẩn bị trước ngày nhận việc</h4>
+      <label class="cl-item"><input type="checkbox"><span>Chuẩn bị trang phục, phương tiện và laptop cá nhân.</span></label>
+    </div>
+    <div class="cl-group">
+      <h4>Ngày đầu tiên</h4>
+      <label class="cl-item"><input type="checkbox"><span>Mở tài khoản nhận lương, lấy CIF.</span></label>
+      <label class="cl-item"><input type="checkbox"><span>Đăng ký Face ID.</span></label>
+      <label class="cl-item"><input type="checkbox"><span>Nhận vị trí và thiết bị làm việc.</span></label>
+    </div>
+    <div class="cl-group">
+      <h4>Sau khi nhận vị trí làm việc</h4>
+      <label class="cl-item"><input type="checkbox"><span>Cài đặt ứng dụng nhân sự nội bộ.</span></label>
+      <label class="cl-item"><input type="checkbox"><span>Gửi thông tin thuế và đăng ký người phụ thuộc.</span></label>
+      <label class="cl-item"><input type="checkbox"><span>Đăng ký khung giờ làm việc.</span></label>
+      <label class="cl-item"><input type="checkbox"><span>Yêu cầu cấp Microsoft 365.</span></label>
+      <label class="cl-item"><input type="checkbox"><span>Hoàn thiện yêu cầu cấp laptop.</span></label>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="to-top" id="to-top" aria-label="Quay lại đầu trang" title="Quay lại đầu trang">↑</button>
+
+<footer>
+  Tài liệu chia sẻ kinh nghiệm cá nhân, không phải tài liệu chính thức của bất kỳ tổ chức nào.
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  // ----- Checklist (in-memory, no storage) -----
+  var boxes = all('.cl-item input[type=checkbox]');
+  function update() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      b.parentNode.classList.toggle('checked', b.checked);
+      if (b.checked) { done++; }
+    });
+    $('done-count').textContent = done;
+    $('total-count').textContent = boxes.length;
+    $('bar-fill').style.width = (boxes.length ? done / boxes.length * 100 : 0) + '%';
+    $('all-done').classList.toggle('show', boxes.length > 0 && done === boxes.length);
+  }
+  boxes.forEach(function (b) { b.checked = false; b.addEventListener('change', update); });
+  $('reset').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    update();
+  });
+  update();
+
+  // ----- Print -----
+  $('btn-print').addEventListener('click', function () { window.print(); });
+
+  // ----- Copy email templates -----
+  function selectNode(node) {
+    try {
+      var r = document.createRange(); r.selectNodeContents(node);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      return true;
+    } catch (e) { return false; }
+  }
+  function execCopy(node) {
+    var ok = false;
+    if (selectNode(node)) {
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) { try { window.getSelection().removeAllRanges(); } catch (e) {} }
+    }
+    return ok;
+  }
+  all('.btn-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var node = $(btn.getAttribute('data-copy'));
+      if (!node) { return; }
+      var text = (node.innerText || node.textContent || '').trim();
+      function finish(ok) {
+        if (!ok) { selectNode(node); }
+        btn.textContent = ok ? 'Đã sao chép ✓' : 'Đã chọn sẵn, nhấn Ctrl+C';
+        btn.classList.toggle('done', ok);
+        setTimeout(function () { btn.textContent = 'Sao chép'; btn.classList.remove('done'); }, 2500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(execCopy(node)); });
+      } else {
+        finish(execCopy(node));
+      }
+    });
+  });
+
+  // ----- Back to top -----
+  var toTop = $('to-top');
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    toTop.classList.toggle('show', y > 400);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  toTop.addEventListener('click', function () {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  });
+  onScroll();
+
+  // ----- Highlight active section in nav -----
+  var links = all('.nav a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    all('section.stage').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
